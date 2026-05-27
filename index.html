@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janaki Digital Solutions Pvt. Ltd.</title>
+    <style>
+        /* --- CORE ENTERPRISE LIGHT THEME --- */
+        :root {
+            --brand-primary: #d40000; /* Huawei Red */
+            --brand-secondary: #1f2937; /* Deep Charcoal */
+            --bg-base: #f5f6f8; /* Soft Paper */
+            --bg-surface: #ffffff; /* Clean White */
+            --text-main: #111827; /* Dark Slate for headers */
+            --text-muted: #4b5563; /* Medium Slate for paragraphs */
+            --glow-shadow: 0 12px 30px rgba(212, 0, 0, 0.15);
+            --ui-border: rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a, button, input, textarea, select {
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+            tap-highlight-color: rgba(0,0,0,0);
+            touch-action: manipulation;
+        }
+
+        a {
+            -webkit-touch-callout: none;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--ui-border);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 9999;
+            transition: all 0.4s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-placeholder {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        /* NEW LOGO CSS: Handles the whitespace in the PNG file natively */
+        .logo-cropper {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; /* Prevents the scaled image from breaking the layout */
+        }
+
+        .nav-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scale(1.8); /* Scales up the image to hide the transparent canvas padding */
+            transform-origin: center;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+        }
+
+        .desktop-nav {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .desktop-nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .desktop-nav a:hover, .desktop-nav a.active {
+            color: var(--brand-primary);
+        }
+
+        .desktop-nav .nav-cta {
+            background: linear-gradient(90deg, var(--brand-secondary), var(--brand-primary));
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+        }
+
+        .desktop-nav .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-shadow);
+            color: white;
+        }
+
+        /* --- MOBILE OVERLAY & HAMBURGER --- */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 10000;
+            width: 30px;
+            height: 22px;
+            position: relative;
+        }
+
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 3px;
+            width: 100%;
+            background: var(--text-main);
+            border-radius: 3px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .hamburger span:nth-child(1) { top: 0px; }
+        .hamburger span:nth-child(2) { top: 9px; }
+        .hamburger span:nth-child(3) { top: 18px; }
+        .hamburger.active span:nth-child(1) { top: 9px; transform: rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { top: 9px; transform: rotate(-45deg); }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-surface);
+            z-index: 9998;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 1.25rem 1.5rem;
+            transition: right 0.4s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+            overflow-y: auto;
+        }
+        .mobile-menu.active { right: 0; }
+
+        .mobile-links {
+            list-style: none;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            padding-top: 6rem;
+        }
+
+        .mobile-links a {
+            text-decoration: none;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-main);
+            transition: color 0.3s ease;
+        }
+        .mobile-links a:hover, .mobile-links a.active { color: var(--brand-primary); }
+
+        .mobile-bottom {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 1rem 1rem 2rem;
+            border-top: 1px solid var(--ui-border);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-location-btn {
+            background: rgba(212, 0, 0, 0.05);
+            color: var(--text-main);
+            border: 1px solid rgba(212, 0, 0, 0.15);
+            border-radius: 8px;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .mobile-location-panel {
+            display: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            background: var(--bg-base);
+            border-radius: 8px;
+            border: 1px solid var(--ui-border);
+            padding: 1rem;
+        }
+        .mobile-location-panel.active { display: block; }
+
+        /* --- FLOATING BUTTON --- */
+        .floating-contact-btn {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            z-index: 9997;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(90deg, var(--brand-secondary), var(--brand-primary));
+            color: #fff;
+            padding: 0.95rem 1.4rem;
+            border-radius: 999px;
+            box-shadow: var(--glow-shadow);
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s ease;
+        }
+        .floating-contact-btn:hover { transform: translateY(-3px); }
+        .floating-contact-btn svg { width: 18px; height: 18px; }
+
+        /* --- LAYOUTS --- */
+        .hero {
+            min-height: 100vh;
+            background-color: var(--bg-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5%;
+            padding-top: 80px;
+            text-align: center;
+            border-bottom: 1px solid var(--ui-border);
+        }
+
+        .hero-content { max-width: 900px; }
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-main);
+        }
+        .hero h1 span { 
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            color: var(--text-muted);
+            font-size: clamp(1.1rem, 2vw, 1.25rem);
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            max-width: 750px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--brand-secondary), var(--brand-primary));
+            color: white;
+            padding: 1.1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: var(--glow-shadow); }
+
+        .btn-outline {
+            display: inline-block;
+            color: var(--brand-primary);
+            padding: 0.9rem 2.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            border: 2px solid var(--brand-primary);
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+        }
+        .btn-outline:hover { background: rgba(212, 0, 0, 0.05); }
+
+        .section-pad { padding: 8rem 5%; text-align: center; }
+        .bg-white { background: var(--bg-surface); border-top: 1px solid var(--ui-border); border-bottom: 1px solid var(--ui-border); }
+        .bg-gray { background: var(--bg-base); }
+        
+        .section-header h2 {
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            text-align: left;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            padding: 3rem 2.2rem;
+            border-radius: 16px;
+            border: 1px solid var(--ui-border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: rgba(212,0,0,0.2); }
+        .card h3 { color: var(--text-main); margin-bottom: 1rem; font-size: 1.4rem; }
+        .card p { color: var(--text-muted); line-height: 1.7; }
+
+        .footer {
+            background-color: var(--bg-base);
+            padding: 5rem 5% 2rem;
+            border-top: 1px solid var(--ui-border);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--ui-border);
+            padding-bottom: 3rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h4 { color: var(--text-main); font-size: 1.2rem; margin-bottom: 1.5rem; }
+        .footer-col p, .footer-col a { color: var(--text-muted); margin-bottom: 0.8rem; text-decoration: none; display: block; }
+        .footer-col a:hover { color: var(--brand-primary); }
+        .footer-bottom { text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media screen and (max-width: 900px) {
+            .desktop-nav { display: none; }
+            .hamburger { display: block; }
+            .floating-contact-btn { right: 1rem; bottom: 1rem; padding: 0.85rem 1rem; }
+            .hero {
+                min-height: 65vh;
+                background: linear-gradient(180deg, rgba(20,20,20,0.6), rgba(20,20,20,0.8)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            }
+            .hero h1, .hero p { color: #ffffff; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo-placeholder">
+                <div class="logo-cropper">
+                    <img src="/assets/logo.png" alt="Janaki Digital logo" class="nav-logo-img">
+                </div>
+                <span class="logo-text">JANAKI</span>
+            </a>
+            <ul class="desktop-nav">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="Services.html">Services</a></li>
+                <li><a href="contact.html" class="nav-cta">Book Consultation</a></li>
+            </ul>
+            <div class="hamburger" id="hamburgerMenu">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileOverlay">
+        <ul class="mobile-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="Services.html">Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="mobile-bottom">
+            <button type="button" class="mobile-location-btn" id="mobileLocationToggle">
+                Location
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="mobile-location-panel" id="mobileLocationPanel">
+                Bengaluru, India — Enterprise Digital Operations
+            </div>
+        </div>
+    </div>
+
+    <a href="contact.html" class="floating-contact-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 8v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8"></path><polyline points="2 8 12 15 22 8"></polyline></svg>
+        <span>Contact</span>
+    </a>
+
+    <header class="hero">
+        <div class="hero-content reveal">
+            <h1>End-to-End <br><span>Digital Transformation.</span></h1>
+            <p>Delivering smart, scalable, and secure technology solutions tailored to bridge the gap between traditional operations and modern digital ecosystems.</p>
+            <a href="contact.html" class="btn-primary">Initialize Project</a>
+        </div>
+    </header>
+
+    <section class="section-pad bg-white reveal">
+        <div class="section-header">
+            <h2>Company Profile</h2>
+            <p style="color:var(--text-muted); max-width:800px; margin:0 auto;">Janaki Digital Solutions Pvt. Ltd. is a forward-thinking technology company specializing in end-to-end digital transformation services for businesses across diverse industries.</p>
+            <a href="about.html" class="btn-outline">Read Full Profile</a>
+        </div>
+    </section>
+
+    <section class="section-pad bg-gray">
+        <div class="section-header reveal">
+            <h2>Core Practice Areas</h2>
+        </div>
+        <div class="grid">
+            <div class="card reveal">
+                <h3>Smart Automation</h3>
+                <p>IoT-based smart home and office solutions, lighting, security, HVAC, and energy management seamlessly integrated.</p>
+            </div>
+            <div class="card reveal" style="transition-delay: 100ms;">
+                <h3>Web Development</h3>
+                <p>Full-stack custom web applications, corporate websites, e-commerce platforms, and scalable SaaS products.</p>
+            </div>
+            <div class="card reveal" style="transition-delay: 200ms;">
+                <h3>Cloud Infrastructure</h3>
+                <p>Secure cloud migration, managed hosting, enterprise cybersecurity protocols, and network setup.</p>
+            </div>
+        </div>
+        <div class="reveal" style="margin-top: 3rem;">
+            <a href="Services.html" class="btn-outline">Explore All Modules</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid reveal">
+            <div class="footer-col">
+                <h4>Janaki Digital Solutions</h4>
+                <p>Developed By: Ram Kishor Yadav</p>
+                <p><strong>Phone:</strong> +977 9700227418</p>
+                <p><strong>Email:</strong> janakidigitalsolutions@gmail.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Architecture</h4>
+                <a href="index.html">Home</a>
+                <a href="about.html">Company Profile</a>
+                <a href="Services.html">Practice Areas</a>
+                <a href="contact.html">Contact Hub</a>
+            </div>
+            <div class="footer-col">
+                <h4>Compliance</h4>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom reveal">
+            <p>&copy; 2026 Janaki Digital Solutions Pvt. Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburgerMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileLinks = document.querySelectorAll('.mobile-links a');
+        const mobileLocationToggle = document.getElementById('mobileLocationToggle');
+        const mobileLocationPanel = document.getElementById('mobileLocationPanel');
+
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileOverlay.classList.contains('active') ? 'hidden' : 'auto';
+            if (!mobileOverlay.classList.contains('active') && mobileLocationPanel) {
+                mobileLocationPanel.classList.remove('active');
+            }
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', () => { if(mobileOverlay.classList.contains('active')) toggleMenu(); }));
+        
+        if(mobileLocationToggle) {
+            mobileLocationToggle.addEventListener('click', () => { mobileLocationPanel.classList.toggle('active'); });
+        }
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.05)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                if (reveals[i].getBoundingClientRect().top < window.innerHeight - 100) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>

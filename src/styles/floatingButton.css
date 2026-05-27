@@ -1,0 +1,38 @@
+/* --- FLOATING CONTACT BUTTON --- */
+.floating-contact-btn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 9997;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: linear-gradient(90deg, var(--brand-secondary), var(--brand-primary));
+  color: #fff;
+  padding: 0.95rem 1.4rem;
+  border-radius: 999px;
+  border: none;
+  box-shadow: var(--glow-shadow);
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.floating-contact-btn:hover {
+  transform: translateY(-3px);
+}
+
+.floating-contact-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media screen and (max-width: 900px) {
+  .floating-contact-btn {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.85rem 1rem;
+  }
+}
